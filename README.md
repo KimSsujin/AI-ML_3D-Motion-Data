@@ -1,12 +1,12 @@
-##classifier (Lunge/Skate-Jump/Squat)
+## classifier (lunge/skate jump/squte)
 
-##environment
+## environment
 install pip -r requirement.txt
 
 
-##pipeline 
+## pipeline 
 
 
-##result
+## result
 
-##note
+## note
