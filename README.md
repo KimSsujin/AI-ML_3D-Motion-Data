@@ -134,3 +134,4 @@ python scripts/p4_predict_combo.py
 | my_skater | Skater jump | 45 / 57 (78.9%) | Skater jump ✅ |
 | **전체** | | **175 / 188 (93.1%)** | **5 / 5** |
 
+
