@@ -33,23 +33,34 @@ pip install -r requirements.txt
 │   ├── p3_train_mlp.py              # MLP 학습 (최종 설정: combo, seed 42)
 │   ├── p3_eval.py                   # 검증 데이터 혼동 행렬
 │   ├── p4_predict_combo.py          # 테스트 영상 예측 + 데모 영상
-│   ├── p2_create_dataset.py         # (실험용) 베이스라인·실험1 데이터셋
-│   ├── p2_angle.py                  # (실험용) 실험2 각도·거리 데이터셋
+│   ├── p2_create_dataset.py         # (실험용) 베이스라인·실험1 데이터셋 → data/dataset, data/dataset_smooth
+│   ├── p2_angle.py                  # (실험용) 실험2 각도·거리 데이터셋 → data/dataset_angle
 │   └── p1_3_plot_compare.py         # (참고용) 후처리 전후 그래프
-├── utils/viser_test.py              # 3D 포즈 뷰어
+├── utils/
+│   └── viser_test.py                # 3D 포즈 뷰어
 ├── checkpoints/
-│   ├── best_mlp_combo.pth           # 최종 모델
-│   └── best_mlp*.pth                # 베이스라인·실험 모델
+│   ├── best_mlp_combo.pth           # 최종 모델 (실험3 combo)
+│   ├── best_mlp.pth                 # 베이스라인
+│   ├── best_mlp_smooth.pth          # 실험1 스무딩
+│   └── best_mlp_angle.pth           # 실험2 각도·거리
 ├── data/
-│   ├── raw_keypoints/<클래스>/       # 학습·검증 영상 키포인트 (클래스별 5개)
-│   ├── test_keypoints/<클래스>/      # 테스트 영상 키포인트 (학습·검증에 쓰지 않음)
-│   ├── excluded/                    # 기준에 맞지 않아 뺀 영상 (Jag_9L-1htE)
-│   └── dataset_combo/labels.json    # 라벨 번호
+│   ├── raw_keypoints/               # 학습·검증용 키포인트 (유튜브 영상, 클래스별 5개)
+│   │   ├── Lunge/
+│   │   ├── Skater jump/
+│   │   └── Squat/
+│   ├── test_keypoints/              # 테스트용 키포인트 (직접 촬영, 학습·검증에 쓰지 않음)
+│   │   ├── Lunge/                   #   my_lunge, my_lunge2
+│   │   ├── Skater jump/             #   my_skater
+│   │   └── Squat/                   #   my_squat, my_squat2
+│   ├── dataset_combo/               # 최종 데이터셋 + labels.json (p2_combo.py가 만듦)
+│   └── excluded/                    # 기준에 맞지 않아 뺀 영상 (Jag_9L-1htE)
 └── results/                         # 혼동 행렬, 테스트 예측 결과 CSV
 ```
 
-원본 영상과 데모 영상은 올리지 않고 **키포인트 파일만** 올렸습니다.
-그래서 `p1_create_raw_keypoints.py`는 실행하지 않아도 됩니다.
+- 원본 영상과 데모 영상은 올리지 않고 **키포인트 파일만** 올렸습니다.
+  그래서 `p1_create_raw_keypoints.py`는 실행하지 않아도 됩니다.
+- `data/processed/`, `data/processed_by_class/`는 아래 1~2번을 실행하면 생깁니다.
+- 실험용 데이터셋(`dataset`, `dataset_smooth`, `dataset_angle`)은 용량 때문에 올리지 않았고, 실험용 코드로 다시 만들 수 있습니다.
 
 ---
 
@@ -123,6 +134,3 @@ python scripts/p4_predict_combo.py
 | my_skater | Skater jump | 45 / 57 (78.9%) | Skater jump ✅ |
 | **전체** | | **175 / 188 (93.1%)** | **5 / 5** |
 
-- 영상 전체 예측은 5개 모두 맞았습니다.
-- 가장 많이 틀린 경우: **스케이터 점프 → 런지** (12개 중 10개). 둘 다 다리를 크게 벌리는 동작이라 1초 구간만 보면 비슷합니다.
-- 자세한 분석은 보고서(PDF)에 있습니다.
